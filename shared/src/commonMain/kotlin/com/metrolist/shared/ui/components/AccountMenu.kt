@@ -73,11 +73,11 @@ import com.metrolist.shared.generated.resources.account_logout_confirm
 import com.metrolist.shared.generated.resources.account_logout_message
 import com.metrolist.shared.generated.resources.account_menu_license
 import com.metrolist.shared.generated.resources.account_menu_title
-import com.metrolist.shared.generated.resources.import_provider_spotify
-import com.metrolist.shared.generated.resources.sign_in_to_youtube_music
+import com.metrolist.shared.generated.resources.account_sign_in
 import com.metrolist.shared.generated.resources.account_user_icon
 import com.metrolist.shared.generated.resources.action_logout
 import com.metrolist.shared.generated.resources.cancel
+import com.metrolist.shared.generated.resources.import_spotify_playlists_shortcut
 import com.metrolist.shared.generated.resources.integrations
 import com.metrolist.shared.generated.resources.listen_together
 import com.metrolist.shared.generated.resources.menu_history
@@ -267,6 +267,19 @@ internal fun AccountMenuContent(
                 initialFocusRequester = initialFocusRequester,
                 focusModifier = focusModifier,
             )
+            if (onNavigateToSpotify != null) {
+                SettingsNavigationRow(
+                    title = stringResource(Res.string.import_spotify_playlists_shortcut),
+                    icon = MetrolistIcons.Outlined.AccountCircle,
+                    iconSize = 28.dp,
+                    iconTint = colorScheme.primary,
+                    trailingContent = null,
+                    first = false,
+                    last = false,
+                    onClick = { onDismiss(onNavigateToSpotify) },
+                    focusModifier = focusModifier,
+                )
+            }
             val tokenInteraction = remember { MutableInteractionSource() }
             val tokenPressed by tokenInteraction.collectIsPressedAsState()
             val tokenShape = segmentedGroupShape(isFirst = false, isLast = true, pressed = tokenPressed)
@@ -336,19 +349,6 @@ internal fun AccountMenuContent(
         }
 
         AccountMenuGroup(Modifier.expressiveEntrance(3)) {
-            if (onNavigateToSpotify != null) {
-                SettingsNavigationRow(
-                    title = stringResource(Res.string.import_provider_spotify),
-                    icon = MetrolistIcons.Outlined.AccountCircle,
-                    iconSize = 28.dp,
-                    iconTint = colorScheme.primary,
-                    trailingContent = null,
-                    first = true,
-                    last = false,
-                    onClick = { onDismiss(onNavigateToSpotify) },
-                    focusModifier = focusModifier,
-                )
-            }
             if (showIntegrations) {
                 SettingsNavigationRow(
                     title = stringResource(Res.string.integrations),
@@ -356,7 +356,7 @@ internal fun AccountMenuContent(
                     iconSize = 28.dp,
                     iconTint = colorScheme.primary,
                     trailingContent = null,
-                    first = onNavigateToSpotify == null,
+                    first = true,
                     last = false,
                     onClick = {
                         onDismiss(onNavigateToIntegrations)
@@ -370,7 +370,7 @@ internal fun AccountMenuContent(
                 iconSize = 28.dp,
                 iconTint = colorScheme.primary,
                 trailingContent = null,
-                first = !showIntegrations && onNavigateToSpotify == null,
+                first = !showIntegrations,
                 last = true,
                 onClick = {
                     onDismiss(onNavigateToSettings)
@@ -499,10 +499,10 @@ private fun AccountMenuHero(
         if (isSignedIn) {
             accountName?.takeIf { it.isNotBlank() } ?: stringResource(Res.string.account_user_icon)
         } else {
-            stringResource(Res.string.sign_in_to_youtube_music)
+            stringResource(Res.string.account_sign_in)
         }
     val subtitle = accountSubtitle?.takeIf { isSignedIn && it.isNotBlank() }
-    val avatarAction = stringResource(if (isSignedIn) Res.string.switch_youtube_channel else Res.string.sign_in_to_youtube_music)
+    val avatarAction = stringResource(if (isSignedIn) Res.string.switch_youtube_channel else Res.string.account_sign_in)
     val avatarDescription = stringResource(Res.string.account_user_icon)
 
     Row(

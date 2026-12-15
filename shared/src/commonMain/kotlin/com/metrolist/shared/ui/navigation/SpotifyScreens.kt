@@ -27,3 +27,6 @@ data object SpotifySettingsScreen : Screen()
 /** The song files stored on the device. */
 @Serializable
 data object LocalFilesScreen : Screen()
+
+@Serializable
+data object SpotifyPlaylistImportScreen : Screen()

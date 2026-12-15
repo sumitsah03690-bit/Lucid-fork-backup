@@ -28,6 +28,7 @@ import com.meld.android.local.localFilesEntries
 import com.meld.spotify.ui.SpotifyScreen
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.ui.navTabMetadata
+import com.metrolist.android.ui.screens.settings.BackupRestoreScreen
 import com.metrolist.android.ui.screens.settings.IntegrationsScreen
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.back
@@ -35,6 +36,7 @@ import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.Navigator
 import com.metrolist.shared.ui.navigation.Screen
 import com.metrolist.shared.ui.navigation.SpotifyFolderScreen
+import com.metrolist.shared.ui.navigation.SpotifyPlaylistImportScreen
 import com.metrolist.shared.ui.navigation.SpotifySettingsScreen
 import com.metrolist.shared.ui.navigation.SpotifyTracksScreen
 import com.metrolist.shared.ui.settings.SettingsPageId
@@ -46,6 +48,9 @@ fun EntryProviderScope<NavKey>.spotifyEntries(navigator: Navigator) {
     localFilesEntries(navigator)
     entry<SpotifyFolderScreen>(metadata = navTabMetadata) { SpotifyScreenHost(it, navigator) }
     entry<SpotifyTracksScreen>(metadata = navTabMetadata) { SpotifyScreenHost(it, navigator) }
+    entry<SpotifyPlaylistImportScreen>(metadata = navTabMetadata) {
+        BackupRestoreScreen(openSpotifyImport = true, onNavigateBack = { navigator.goBack() })
+    }
     entry<SpotifySettingsScreen>(metadata = navTabMetadata) {
         IntegrationsScreen(
             onNavigateBack = { navigator.goBack() },

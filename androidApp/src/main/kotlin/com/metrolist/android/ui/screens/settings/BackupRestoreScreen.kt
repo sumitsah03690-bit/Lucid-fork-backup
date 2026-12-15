@@ -266,6 +266,11 @@ private data class ApplePlaylistPreparation(
 @Composable
 @Suppress("FunctionName")
 fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
+    BackupRestoreScreen(openSpotifyImport = false, onNavigateBack = onNavigateBack)
+}
+
+@Composable
+fun BackupRestoreScreen(openSpotifyImport: Boolean, onNavigateBack: () -> Unit) {
     val importedPlaylistText = stringResource(Res.string.imported_playlist)
     val playlistText = stringResource(Res.string.playlist)
     val unknownText = stringResource(Res.string.unknown)
@@ -343,7 +348,7 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
     var duplicateWarning by remember { mutableStateOf<ImportProgressState.DuplicateDetected?>(null) }
     var pendingDuplicateDestination by remember { mutableStateOf<PlaylistImportManager.Destination?>(null) }
 
-    var showSpotifyProviderDialog by remember { mutableStateOf(false) }
+    var showSpotifyProviderDialog by remember { mutableStateOf(openSpotifyImport && controlsEnabled) }
     val spotifyInputUrl = remember { TextFieldState() }
     var showSpotifyLogin by remember { mutableStateOf(false) }
     var isSpotifyAuthenticating by remember { mutableStateOf(false) }
