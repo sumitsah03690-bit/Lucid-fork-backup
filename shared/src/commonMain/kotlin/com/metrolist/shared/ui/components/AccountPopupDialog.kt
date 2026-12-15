@@ -46,6 +46,7 @@ fun AccountPopupDialog(
     showIntegrations: Boolean = true,
     initialFocusRequester: FocusRequester? = null,
     focusModifier: @Composable (Shape) -> Modifier = { Modifier },
+    onNavigateToSpotify: (() -> Unit)? = null,
     afterMenuContent: (@Composable ColumnScope.((() -> Unit) -> Unit) -> Unit)? = null,
 ) {
     if (LocalUseDesktopUi.current) {
@@ -59,6 +60,7 @@ fun AccountPopupDialog(
             onTokenLogin = onTokenLogin,
             onSwitchChannel = onSwitchChannel,
             onNavigateToStatistics = onNavigateToStatistics,
+            onNavigateToSpotify = onNavigateToSpotify,
             onNavigateToIntegrations = onNavigateToIntegrations,
             onNavigateToSettings = onNavigateToSettings,
             onLogout = onLogout,
@@ -119,6 +121,7 @@ fun AccountPopupDialog(
                                 onSwitchChannel = onSwitchChannel,
                                 onNavigateToHistory = onNavigateToHistory,
                                 onNavigateToStatistics = onNavigateToStatistics,
+                                onNavigateToSpotify = onNavigateToSpotify,
                                 onNavigateToIntegrations = onNavigateToIntegrations,
                                 onNavigateToSettings = onNavigateToSettings,
                                 onLogout = { onLogout(dismiss) },

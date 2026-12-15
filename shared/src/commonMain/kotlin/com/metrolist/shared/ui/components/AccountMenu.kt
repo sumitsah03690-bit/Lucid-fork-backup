@@ -77,6 +77,7 @@ import com.metrolist.shared.generated.resources.account_sign_in
 import com.metrolist.shared.generated.resources.account_user_icon
 import com.metrolist.shared.generated.resources.action_logout
 import com.metrolist.shared.generated.resources.cancel
+import com.metrolist.shared.generated.resources.import_spotify_playlists_shortcut
 import com.metrolist.shared.generated.resources.integrations
 import com.metrolist.shared.generated.resources.listen_together
 import com.metrolist.shared.generated.resources.menu_history
@@ -119,6 +120,7 @@ fun AccountMenu(
     menuMaxWidth: Dp = 360.dp,
     initialFocusRequester: FocusRequester? = null,
     focusModifier: @Composable (Shape) -> Modifier = { Modifier },
+    onNavigateToSpotify: (() -> Unit)? = null,
     afterMenuContent: (@Composable ColumnScope.((() -> Unit) -> Unit) -> Unit)? = null,
 ) {
     val dismissal = remember { AccountMenuDismissal() }
@@ -186,6 +188,7 @@ fun AccountMenu(
                 onTokenLogin = onTokenLogin,
                 onSwitchChannel = onSwitchChannel,
                 onNavigateToStatistics = onNavigateToStatistics,
+                onNavigateToSpotify = onNavigateToSpotify,
                 onNavigateToIntegrations = onNavigateToIntegrations,
                 onNavigateToSettings = onNavigateToSettings,
                 onNavigateToHistory = onNavigateToHistory,
@@ -234,6 +237,7 @@ internal fun AccountMenuContent(
     modifier: Modifier = Modifier,
     initialFocusRequester: FocusRequester? = null,
     focusModifier: @Composable (Shape) -> Modifier = { Modifier },
+    onNavigateToSpotify: (() -> Unit)? = null,
     afterMenuContent: (@Composable ColumnScope.((() -> Unit) -> Unit) -> Unit)? = null,
 ) {
     val colorScheme = MaterialTheme.colorScheme
@@ -263,6 +267,19 @@ internal fun AccountMenuContent(
                 initialFocusRequester = initialFocusRequester,
                 focusModifier = focusModifier,
             )
+            if (onNavigateToSpotify != null) {
+                SettingsNavigationRow(
+                    title = stringResource(Res.string.import_spotify_playlists_shortcut),
+                    icon = MetrolistIcons.Outlined.AccountCircle,
+                    iconSize = 28.dp,
+                    iconTint = colorScheme.primary,
+                    trailingContent = null,
+                    first = false,
+                    last = false,
+                    onClick = { onDismiss(onNavigateToSpotify) },
+                    focusModifier = focusModifier,
+                )
+            }
             val tokenInteraction = remember { MutableInteractionSource() }
             val tokenPressed by tokenInteraction.collectIsPressedAsState()
             val tokenShape = segmentedGroupShape(isFirst = false, isLast = true, pressed = tokenPressed)

@@ -4833,6 +4833,7 @@
     <!-- Translators: Heading for playlist imports in the Backup & Restore. -->
     <string name="playlist_imports_title">Playlist imports</string>
     <!-- Translators: Label for provider spotify in the playlist import. -->
+    <string name="import_spotify_playlists_shortcut">Import Spotify playlists</string>
     <string name="import_provider_spotify" translatable="false">Spotify</string>
     <!-- Translators: Supporting text beneath the provider spotify option in the playlist import. -->
     <string name="import_provider_spotify_desc">Connect your account or paste a Spotify link</string>

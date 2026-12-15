@@ -23,6 +23,7 @@ fun AccountMenu(
     onNavigateToIntegrations: () -> Unit,
     onNavigateToSettings: () -> Unit,
     onLogout: () -> Unit,
+    onNavigateToSpotify: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val authManager = remember(context) { AuthManager() }
@@ -42,6 +43,7 @@ fun AccountMenu(
             onClose()
             if (logoutAfterClose) onLogout()
         },
+        onNavigateToSpotify = onNavigateToSpotify,
         onSignIn = onNavigateToLogin,
         onTokenLogin = onNavigateToTokenLogin,
         onSwitchChannel = onNavigateToSwitchChannel,

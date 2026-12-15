@@ -354,6 +354,7 @@ import com.metrolist.shared.ui.navigation.LocalFloatingNavBar
 import com.metrolist.shared.ui.navigation.LocalNavVisibilityScope
 import com.metrolist.shared.ui.navigation.LocalNavigationContainerState
 import com.metrolist.shared.ui.navigation.LocalNavigator
+import com.metrolist.shared.ui.navigation.SpotifyPlaylistImportScreen
 import com.metrolist.shared.ui.navigation.LocalUseDesktopUi
 import com.metrolist.shared.ui.navigation.NavSharedTransitionLayout
 import com.metrolist.shared.ui.navigation.NavigationDestination
@@ -1037,6 +1038,7 @@ fun MetrolistApp(
                         AccountMenu(
                             onClose = { showAccountMenu = false },
                             onNavigateToLogin = { navigator.navigate(Screen.Login) },
+                            onNavigateToSpotify = { navigator.navigate(SpotifyPlaylistImportScreen) },
                             onNavigateToTokenLogin = { navigator.navigate(Screen.TokenLogin) },
                             onNavigateToSwitchChannel = {
                                 navigator.navigate(Screen.SwitchChannel)
